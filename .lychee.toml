@@ -1,0 +1,13 @@
+no_progress = true
+timeout = 20
+max_retries = 3
+retry_wait_time = 30
+accept = ["200", "429"]
+
+exclude = [
+  "matthiasseghers",
+  "%3Cyourusername%3E",
+  '^https://img\.shields\.io',
+  '^https://badge\.fury\.io',
+  '^https://www\.greasespot\.net',
+]
