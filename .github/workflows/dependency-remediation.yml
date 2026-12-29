@@ -36,6 +36,7 @@ jobs:
         run: |
           npm pkg delete scripts.check-links
           npm uninstall --save-dev markdown-link-check
+          npm install --save-dev tslib
           rm -f .markdown-link-check.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
