@@ -6,7 +6,7 @@ if (!version) {
   process.exit(1);
 }
 
-if (!/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$/.test(version)) {
+if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
   console.error('Invalid version format: "' + version + '" (expected x.y.z)');
   process.exit(1);
 }
