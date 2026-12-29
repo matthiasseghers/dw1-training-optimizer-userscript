@@ -11,6 +11,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['22.13.0', '24', '26']
 
     steps:
       - name: Checkout code
@@ -19,7 +23,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: ${{ matrix.node-version }}
           cache: 'npm'
 
       - name: Install dependencies
@@ -30,6 +34,9 @@ jobs:
 
       - name: Run linter
         run: npm run lint
+
+      - name: Lint scripts and Rollup config
+        run: npm run lint:scripts
 
       - name: Run formatter check
         run: npm run format:check
@@ -63,17 +70,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - name: Check README links
+        uses: lycheeverse/lychee-action@v2
         with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Check markdown links
-        run: npm run check-links
+          args: --config .lychee.toml README.md
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -89,21 +89,21 @@ jobs:
 
       - name: Validate version is not lower than main
         run: |
-          CHANGED=$(git diff origin/main...HEAD -- meta.json | grep '"version"' | wc -l)
+          CHANGED=$(git diff origin/main...HEAD -- package.json | grep '"version"' | wc -l)
           if [ "$CHANGED" -eq 0 ]; then
             echo "Version unchanged in this PR, nothing to check"
             exit 0
           fi
 
-          PR_VER=$(node -p "require('./meta.json').version")
-          MAIN_VER=$(git show origin/main:meta.json | node -p "JSON.parse(require('fs').readFileSync('/dev/stdin','utf8')).version")
+          PR_VER=$(node -p "require('./package.json').version")
+          MAIN_VER=$(git show origin/main:package.json | node -p "JSON.parse(require('fs').readFileSync('/dev/stdin','utf8')).version")
 
           echo "main: $MAIN_VER"
           echo "PR:   $PR_VER"
 
           if [ "$(printf '%s\n' "$PR_VER" "$MAIN_VER" | sort -V | head -n1)" = "$PR_VER" ] && [ "$PR_VER" != "$MAIN_VER" ]; then
-            echo "ERROR: Version regression: PR version ($PR_VER) is lower than main ($MAIN_VER)"
-            echo "   Do not manually edit the version. Use the Release workflow (bump input) instead."
+            echo "ERROR: Version regression: package.json version ($PR_VER) is lower than main ($MAIN_VER)"
+            echo "   Do not lower the package version. Use the Release workflow (bump input) instead."
             exit 1
           fi
 

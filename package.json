@@ -4,10 +4,10 @@
   "description": "Digimon World 1 Training Calculator+ userscript built with TypeScript",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   },
   "scripts": {
-    "build": "rollup -c --environment BUILD:production",
+    "build": "rollup -c --environment BUILD:production && node scripts/check-built-version.js",
     "watch": "rollup -c -w",
     "dev": "rollup -c -w --environment BUILD:development",
     "test": "vitest run",
@@ -16,8 +16,8 @@
     "test:coverage": "vitest run --coverage",
     "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
     "lint:fix": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --fix",
-    "lint:scripts": "eslint \"scripts/**/*.js\"",
-    "lint:scripts:fix": "eslint \"scripts/**/*.js\" --fix",
+    "lint:scripts": "eslint \"scripts/**/*.js\" \"rollup.config.js\"",
+    "lint:scripts:fix": "eslint \"scripts/**/*.js\" \"rollup.config.js\" --fix",
     "format": "prettier --write \"src/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",
     "check-grants": "node scripts/check-grants.js",
@@ -74,5 +74,6 @@
     "typescript": "^5.3.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.0.3"
-  }
+  },
+  "projectMode": "userscript"
 }
