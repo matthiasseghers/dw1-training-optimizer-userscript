@@ -6,8 +6,8 @@ if (!version) {
   process.exit(1);
 }
 
-if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
-  console.error(\`Invalid version format: "\${version}" (expected x.y.z)\`);
+if (!/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$/.test(version)) {
+  console.error('Invalid version format: "' + version + '" (expected x.y.z)');
   process.exit(1);
 }
 
@@ -22,4 +22,4 @@ lock.packages[''].version = version;
 
 writeFileSync(packagePath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
 writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
-console.log(\`Updated package.json and package-lock.json to \${version}\`);
+console.log('Updated package.json and package-lock.json to ' + version);
