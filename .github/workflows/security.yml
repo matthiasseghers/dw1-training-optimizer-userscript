@@ -54,10 +54,7 @@ jobs:
         run: npm ci
 
       - name: Audit dependencies
-        run: |
-          npm audit --audit-level=high --json > npm-audit.json || true
-          node scripts/audit-gate.js
-          rm -f npm-audit.json
+        run: npm audit
 
   # ── Semgrep ───────────────────────────────────────────────────────────────────
   semgrep:
