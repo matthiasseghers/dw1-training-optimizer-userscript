@@ -66,13 +66,13 @@ jobs:
             exit 0
           fi
 
-          CURRENT=$(node -p "require('./meta.json').version")
+          CURRENT=$(node -p "require('./package.json').version")
           LATEST=$(git tag --sort=-version:refname | grep '^v' | head -1 || true)
 
           if [ -n "$LATEST" ]; then
             LATEST_VER="${LATEST#v}"
             if [ "$(printf '%s\n' "$CURRENT" "$LATEST_VER" | sort -V | head -n1)" = "$CURRENT" ] && [ "$CURRENT" != "$LATEST_VER" ]; then
-              echo "ERROR: meta.json version ($CURRENT) is behind latest tag ($LATEST)."
+              echo "ERROR: package.json version ($CURRENT) is behind latest tag ($LATEST)."
               echo "   The version was likely edited manually. Align meta.json before bumping."
               exit 1
             fi
@@ -86,11 +86,11 @@ jobs:
             console.log('v' + v.join('.'));
           ")
           VERSION_NUMBER="${NEW_VERSION#v}"
-          node scripts/update-meta-version.js "$VERSION_NUMBER"
+          node scripts/update-package-version.js "$VERSION_NUMBER"
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add meta.json
+          git add package.json
           git commit -m "chore: bump version to $NEW_VERSION"
           git push origin HEAD
           git tag "$NEW_VERSION"
@@ -106,23 +106,23 @@ jobs:
           ref: ${{ steps.tag.outputs.tag }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Validate tag matches meta.json
+      - name: Validate tag matches package.json
         env:
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
           TAG_VERSION="${TAG#v}"
           FILE_VERSION=$(node -p "require('./meta.json').version")
           if [ "$TAG_VERSION" != "$FILE_VERSION" ]; then
-            echo "ERROR: Version mismatch: tag is v${TAG_VERSION} but meta.json has ${FILE_VERSION}"
+            echo "ERROR: Version mismatch: tag is v${TAG_VERSION} but package.json has ${FILE_VERSION}"
             echo "   Use the Release workflow (bump input) to create tags - do not push tags manually."
             exit 1
           fi
-          echo "Tag v${TAG_VERSION} matches meta.json (${FILE_VERSION})"
+          echo "Tag v${TAG_VERSION} matches package.json (${FILE_VERSION})"
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
