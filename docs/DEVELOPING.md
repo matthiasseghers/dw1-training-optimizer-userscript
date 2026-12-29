@@ -198,7 +198,7 @@ The template includes ESLint and Prettier:
 | `npm run check-duplicates` | Detect duplicated code (jscpd, 5% threshold) |
 | **Validation** | |
 | `npm run check-grants` | Validate GM API grants |
-| `npm run check-links` | Check for broken links in markdown files |
+| GitHub Actions `markdown-links` job | Check README links with Lychee on pull requests |
 | `npm run validate` | Run all checks including tests (recommended before committing) |
 
 ## Installing your build
