@@ -9,14 +9,8 @@
 
 import fs from 'fs';
 
-// Advisory IDs we knowingly accept, with the reason:
-// GHSA-c475-qrg2-pj4r — dev-only DoS in basic-ftp, reached through
-// markdown-link-check's proxy stack (link-check -> proxy-agent ->
-// pac-proxy-agent -> get-uri). The only fix npm offers would major-downgrade
-// markdown-link-check (3.15.0 -> 3.11.2), which we reject. REMOVE this entry
-// once upstream get-uri drops basic-ftp <= 6.2.0 — a routine Dependabot
-// lockfile PR will clear the whole chain.
-const IGNORED_GHSA = new Set(['GHSA-c475-qrg2-pj4r']);
+// No advisories are currently exempted from the high/critical vulnerability gate.
+const IGNORED_GHSA = new Set();
 
 const REPORT = 'npm-audit.json';
 
