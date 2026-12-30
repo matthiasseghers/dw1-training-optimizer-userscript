@@ -1,6 +1,6 @@
 {
   "name": "dw1-training-optimizer-userscript",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Digimon World 1 Training Calculator+ userscript built with TypeScript",
   "type": "module",
   "engines": {
